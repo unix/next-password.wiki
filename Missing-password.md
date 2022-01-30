@@ -34,11 +34,25 @@ module.exports = {
 
 2. You can add environment variables to your project from the [Vercel settings page](https://vercel.com/docs/concepts/projects/environment-variables).
 
-### Ignore password
+### Ignore protection always
 
-Password protection can be ignored by specifying special environment variables, which are usually tied to a specific environment:
+In the `next.config.js` file, you can specify that the `IGNORE_PASSWORD` is true:
+
+```js
+// this will remove protection in all environments
+module.exports = {
+  env: {
+    IGNORE_PASSWORD: true,
+  }
+});
+```
+
+### Ignore protection in the specified environment
+
+You can create env files such as `.env.local` / `.env.development` etc. Please refer to [the documentation of Next.js](https://nextjs.org/docs/basic-features/environment-variables) to set the environment variables in local files.
+
 
 ```shell
-IGNORE_PASSWORD: true
-IGNORE_PASSWORD: process.env.development
+# .env.local
+IGNORE_PASSWORD=true
 ```
